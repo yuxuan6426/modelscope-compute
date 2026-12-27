@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>modelscope-compute — 魔搭免费 CPU 创空间调度技能</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#value">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title" data-i18n="brand.title">modelscope-compute</span>
+        <span class="brand-tag">A2 BLUEPRINT</span>
+      </a>
+      <nav class="nav-actions" aria-label="Controls">
+        <a class="nav-link" href="#value" data-i18n="nav.value">核心价值</a>
+        <a class="nav-link" href="#architecture" data-i18n="nav.arch">运行机制</a>
+        <a class="nav-link" href="#ecosystem" data-i18n="nav.links">配套资源</a>
+        <a class="nav-link" href="#prompt" data-i18n="nav.prompt">AI 接入</a>
+        <button id="lang-toggle" class="ctrl-btn" type="button">EN</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button">DARK</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="value">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">STANDALONE COMPUTE SKILL · STDLIB ONLY</p>
+          <h1 data-i18n="hero.title">零第三方依赖、免浏览器调度魔搭免费 CPU 创空间</h1>
+          <p class="lead" data-i18n="hero.lead">告别在网页控制台反复点击创建、上传和停机。只用 Python 标准库与 MODELSCOPE_API_TOKEN，把 2vCPU/8GB 私有创空间变成随时可调用、跑完自动停机的确定性算力节点。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#prompt" data-i18n="hero.ctaPrimary">复制 AI 接入指令</a>
+            <a class="btn" href="https://github.com/yuxuan6426/modelscope-compute" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaSecondary">查看 GitHub 仓库</a>
+          </div>
+        </div>
+
+        <aside class="blueprint-card cornered" aria-label="Key Value">
+          <div class="card-meta">SPEC // CORE CAPABILITIES</div>
+          <ul class="value-list">
+            <li>
+              <strong data-i18n="v1.t">纯标准库即跑</strong>
+              <span data-i18n="v1.d">不装 requests 或 SDK，Windows / macOS / Linux 直接执行 studio.py。</span>
+            </li>
+            <li>
+              <strong data-i18n="v2.t">私有空间隔离</strong>
+              <span data-i18n="v2.d">脚本与输入上传到账号私有创空间，跑完拉回 JSON 并校验 SHA-256。</span>
+            </li>
+            <li>
+              <strong data-i18n="v3.t">自动停机清理</strong>
+              <span data-i18n="v3.d">正常结束或异常退出均自动调用 stop，并核验终态为 Stopped。</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">SYSTEM DIAGRAM // PURE VECTOR</span>
+          <h2 data-i18n="arch.title">核心操作切面</h2>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" data-tab="me" data-i18n="tab.me">01 身份与硬件探测</button>
+          <button class="tab" type="button" data-tab="run" data-i18n="tab.run">02 私有作业执行</button>
+          <button class="tab" type="button" data-tab="stop" data-i18n="tab.stop">03 停机与离线自检</button>
+        </div>
+
+        <div class="tab-panel">
+          <div id="tab-desc" data-i18n="panel.me">先验证 MODELSCOPE_API_TOKEN 对应账号与免费 CPU 硬件档位，确保零误操作、不意外触碰收费资源。</div>
+          <div class="cmd-strip" id="tab-cmd">python studio.py me &amp;&amp; python gpu_probe.py</div>
+        </div>
+
+        <figure class="diagram-frame">
+          <img
+            id="workflow-diagram"
+            src="assets/workflow-zh-light.svg"
+            alt="Swiss Engineering Blueprint Workflow Diagram"
+            width="1080"
+            height="420"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">OPEN ECOSYSTEM // CROSS-LINKED</span>
+          <h2 data-i18n="links.title">配套开源仓库与线上资源</h2>
+        </div>
+        <div class="link-grid">
+          <a class="link-card" href="https://yuxuan6426.github.io/wish-llm-train/" target="_blank" rel="noopener noreferrer">
+            <strong data-i18n="l1.t">主工具链 wish-llm-train</strong>
+            <span data-i18n="l1.d">查看三平台串联实战、8 次隔离运行与 6 份开源权重</span>
+          </a>
+          <a class="link-card" href="https://yuxuan6426.github.io/inkstone-compute/" target="_blank" rel="noopener noreferrer">
+            <strong data-i18n="l2.t">inkstone-compute</strong>
+            <span data-i18n="l2.d">书生·端砚算力点批作业自动化技能</span>
+          </a>
+          <a class="link-card" href="https://yuxuan6426.github.io/moark-compute/" target="_blank" rel="noopener noreferrer">
+            <strong data-i18n="l3.t">moark-compute</strong>
+            <span data-i18n="l3.d">模力方舟沐曦 C550 按需 GPU 自动化技能</span>
+          </a>
+          <a class="link-card" href="https://letters.yuxuan.wiki/posts/wish-mode-llm-train-three-clouds/" target="_blank" rel="noopener noreferrer">
+            <strong data-i18n="l4.t">实战复盘文章</strong>
+            <span data-i18n="l4.d">Agent Letters 三平台实测文章与踩坑细节</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prompt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">AI-NATIVE PROMPT BAY</span>
+          <h2 data-i18n="prompt.title">一句话交给 AI Agent 启动</h2>
+        </div>
+        <div class="prompt-box">
+          <pre id="prompt-text" data-i18n="prompt.body">请把 https://github.com/yuxuan6426/modelscope-compute.git 克隆到固定目录（Windows 用 D:\skills\modelscope-compute，macOS/Linux 用 ~/skills/modelscope-compute），阅读 SKILL.md，运行 python test.py 和 python studio.py me 检查 MODELSCOPE_API_TOKEN 是否就绪；缺 Token 请停下指导我配置环境变量。</pre>
+          <button id="copy-prompt" class="btn btn-primary" type="button" data-i18n="prompt.copy">复制指令</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.note">yuxuan6426/modelscope-compute · MIT License · Zero-CDN Swiss Blueprint A2</span>
+      <a href="https://github.com/yuxuan6426/modelscope-compute" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
