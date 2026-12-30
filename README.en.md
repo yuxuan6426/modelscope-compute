@@ -48,6 +48,9 @@ python studio.py me
 - **Companion Repositories** · [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute)  
   Part of the three-cloud single-prompt LLM training suite.
 
+- **ASC 2.0 Skill Cell Ecosystem** · [ShengSheng · Eve of RSI](https://github.com/yuxuan6426/eve-of-rsi)  
+  Designed to pair with the ASC 2.0 standalone cell runtime alongside `inkstone-compute` and `moark-compute`.
+
 ## License
 
 Released under the [MIT License](LICENSE).

@@ -48,6 +48,9 @@ python studio.py me
 - **同系列配套仓库** · [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute)  
   三套算力技能共同组成三平台一句话训练与微调闭环。
 
+- **ASC 2.0 技能细胞生态** · [生生 · Eve of RSI](https://github.com/yuxuan6426/eve-of-rsi)  
+  可按 ASC 2.0 协议封装为独立隔离细胞并与 `inkstone-compute` / `moark-compute` 同源编排。
+
 ## 许可协议
 
 基于 [MIT License](LICENSE) 开源。
