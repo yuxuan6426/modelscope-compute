@@ -1,56 +1,87 @@
-# modelscope-compute
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover-zh-light.svg" />
+    <img alt="modelscope-compute — 魔搭免费 CPU 创空间零依赖调度技能" src="docs/assets/cover-zh-light.svg" width="100%" />
+  </picture>
+</p>
 
-[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/modelscope-compute/) · [技能入口](SKILL.md) · [配套主仓](https://github.com/yuxuan6426/wish-llm-train)
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="https://yuxuan6426.github.io/modelscope-compute/">在线产品页</a> · <a href="SKILL.md">技能入口 (SKILL.md)</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi">生生 · Eve of RSI (ASC 2.0 v2.2)</a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-zh-dark.svg">
-  <img src="docs/assets/cover-zh-light.svg" width="100%" alt="modelscope-compute · 魔搭免费 CPU 创空间无浏览器调度技能">
-</picture>
+<p align="center">
+  <img alt="ASC 2.0 Ecosystem" src="https://img.shields.io/badge/Ecosystem-ASC%202.0%20v2.2-C2410C?style=flat-square" />
+  <img alt="Zero Third-Party Deps" src="https://img.shields.io/badge/Python-Stdlib%20Zero--Dep-1E3A5F?style=flat-square" />
+  <img alt="Free 2vCPU/8GB" src="https://img.shields.io/badge/Target-Free%202vCPU%2F8GB%20Studio-0F172A?style=flat-square" />
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" />
+</p>
 
-## 用纯 Python 标准库调度魔搭免费 CPU 创空间
+---
 
-魔搭社区为注册用户提供免费的 `2vCPU / 8GB` CPU 创空间，但手动在网页端创建空间、传脚本、盯日志、再点停止很耗时间。`modelscope-compute` 把整条创空间生命周期收敛为一个零第三方依赖的 Python CLI 与 AI Agent 技能：只需配置 `MODELSCOPE_API_TOKEN`，就能自动建私有空间、提交脚本、回收带 SHA-256 的数值结果并停机。
+> **「纯 Python 标准库无浏览器调度魔搭免费 `2vCPU/8GB` 私有创空间，0 元跑通任务并自动停机。」**
+>
+> **魔搭的免费 CPU 创空间非常适合零成本跑基线实验与离线校验，但手动开网页、建空间、传代码、刷日志再记着关停，琐碎到让人宁可把算力闲置。**
 
-**查看交互演示与完整案例**：访问 [独立产品页](https://yuxuan6426.github.io/modelscope-compute/) 了解命令与故障保护机制；想看它与书生·端砚、模力方舟串联跑完 8 次隔离训练，请前往 [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) 与 [实战文章](https://letters.yuxuan.wiki/posts/wish-mode-llm-train-three-clouds/)。
+**`modelscope-compute`** 零第三方依赖，仅凭 `MODELSCOPE_API_TOKEN` 即可全自动完成「账号探测 → 创建私有创空间 → 上传代码部署 → 轮询日志与结果回收 → 自动停机确认 `Stopped`」，实测 0 元跑通插值 Trigram LM（云端与本机误差 `0.0`），可与 **[生生 · Eve of RSI (ASC 2.0 v2.2)](https://github.com/yuxuan6426/eve-of-rsi)** 无缝配合编排。
 
-<details><summary>展开一句话 AI Agent 接入提示词与本机命令</summary>
+## 为什么要用它？你能直接获得的 4 个好处
 
-> 请把 `https://github.com/yuxuan6426/modelscope-compute.git` 克隆到我的固定目录（Windows 用 `D:\skills\modelscope-compute`，macOS/Linux 用 `~/skills/modelscope-compute`），阅读 `SKILL.md` 后先运行 `python test.py` 与 `python studio.py me` 检查 `MODELSCOPE_API_TOKEN` 是否就绪；若缺少 Token 请停下指导我配置，切勿把密钥写入仓库文件。
+| 你正在被折磨的问题 | `modelscope-compute` 怎么解决 | 用了之后带来的实际好处 |
+| :--- | :--- | :--- |
+| **1. 每次实验都要手动点魔搭网页开/关空间** | `studio.py` + `runner.py` 走官方接口全自动建私有空间、部署、拉结果并停机 | **零浏览器交互**：一句话把远程实验变成标准 CLI 闭环 |
+| **2. Python 依赖地狱，装个调度器还得配虚拟环境** | 全部调度逻辑严格仅用 Python 3.10+ 标准库，**零 `pip install`** | **克隆即跑、跨平台零摩擦**：Windows / macOS / Linux 行为一致 |
+| **3. 不确定账号有没有受权 GPU 额度** | 内置 `gpu_probe.py` 与离线 `test.py` 自检，先只读探测再决定是否启动 | **先测后用、零误消费**：离线自检不触碰任何云端配额 |
+| **4. 跑完忘记停空间占满并发额度** | 产物回收后自动调用停机并校验终态为 `Stopped` | **干净释资源**：与 `inkstone-compute`、`moark-compute` 同源串联三云实训 |
+
+## AI-Native 一键接入（复制给任意 Coding Agent）
+
+```text
+请帮我接入并离线自检 modelscope-compute（魔搭免费 CPU 创空间零依赖调度技能）。
+
+【参考来源】
+- 仓库主页：https://github.com/yuxuan6426/modelscope-compute
+- 技能入口：https://github.com/yuxuan6426/modelscope-compute/blob/main/SKILL.md
+- 操作手册：https://github.com/yuxuan6426/modelscope-compute/blob/main/docs/index.md
+
+【执行步骤】
+1. 克隆仓库到固定永久目录（Windows 推荐 D:\skills\modelscope-compute，macOS/Linux 推荐 ~/skills/modelscope-compute）。
+2. 阅读 SKILL.md，先运行离线自检 `python test.py`，再只读检查环境变量 `MODELSCOPE_API_TOKEN` 是否就绪（严禁将 Token 写入任何文件）。
+3. 获我明确授权后，再创建私有 `2vCPU/8GB` 创空间运行任务、拉回结果并确认终态 `Stopped`。
+```
+
+## 它是怎么运转的？（零依赖私有创空间闭环）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-zh-light.svg" />
+    <img alt="魔搭私有创空间创建、上传运行、结果回收与自动停机闭环" src="docs/assets/workflow-zh-light.svg" width="90%" />
+  </picture>
+</p>
+
+1. **离线自检与账号探测**：零依赖跑通 `test.py` 并核验 `MODELSCOPE_API_TOKEN` 及可用算力档位。
+2. **私有空间自动部署**：创建私有创空间、上传业务脚本并流式轮询日志与产物。
+3. **回收与自动停机**：拉回结果并核对一致性，确认远端空间回到 `Stopped`。
+
+## 3 分钟亲自上手
 
 ```bash
 git clone https://github.com/yuxuan6426/modelscope-compute.git ~/skills/modelscope-compute
 cd ~/skills/modelscope-compute
 python test.py
-python studio.py me
 ```
 
-</details>
+## 文档导航与生态联动
 
-## 运行机制
+| 路径 / 仓库 | 说明 |
+| :--- | :--- |
+| [SKILL.md](SKILL.md) · [docs/index.md](docs/index.md) | 技能触发规范、鉴权、CPU/GPU 档位、上传与回收手册 |
+| [studio.py](studio.py) · [runner.py](runner.py) · [server.py](server.py) | 零依赖私有创空间核心调度脚本 |
+| [gpu_probe.py](gpu_probe.py) · [sample.py](sample.py) · [test.py](test.py) | 硬件探测、最小样例与离线自检 |
+| **同系列三云算力仓库** | [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute) |
+| **ASC 2.0 技能细胞生态** | [生生 · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi)（支持封装为独立隔离细胞与同源编排） |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-zh-dark.svg">
-  <img src="docs/assets/workflow-zh-light.svg" width="100%" alt="魔搭私有免费 CPU 创空间无浏览器调度闭环">
-</picture>
+## 开源协议
 
-1. **只读身份与额度探测**：读取环境变量 `MODELSCOPE_API_TOKEN`，确认当前账号与可用硬件档位。
-2. **私有创空间提交**：自动创建私有空间、上传脚本与数据并触发部署，避免手工点网页按钮。
-3. **日志回收与自动停机**：拉取运行日志和结果 JSON 并做 SHA-256 核验，完成后自动调用 `stop` 释放实例。
-
-## 核心文件与配套生态
-
-- **studio.py / runner.py / server.py** · 创空间核心调度脚本  
-  零第三方依赖，覆盖账号核验、私有空间创建、上传部署、日志轮询、结果回收与自动停机。
-- **gpu_probe.py / sample.py / test.py** · 硬件探测与离线自检  
-  无需消耗云端额度即可先做本机自检，也可探测账号是否具备受权 GPU 额度。
-- **docs/** · [接口与操作手册](docs/index.md)  
-  按步骤拆分的鉴权、生命周期、CPU/GPU 与回收文档。
-- **同系列配套仓库** · [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute)  
-  三套算力技能共同组成三平台一句话训练与微调闭环。
-
-- **ASC 2.0 技能细胞生态** · [生生 · Eve of RSI](https://github.com/yuxuan6426/eve-of-rsi)  
-  可按 ASC 2.0 协议封装为独立隔离细胞并与 `inkstone-compute` / `moark-compute` 同源编排。
-
-## 许可协议
-
-基于 [MIT License](LICENSE) 开源。
+基于 **[MIT License](LICENSE)** 开源。
