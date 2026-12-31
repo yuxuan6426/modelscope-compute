@@ -27,12 +27,14 @@
 
 ## 为什么要用它？你能直接获得的 4 个好处
 
-| 你正在被折磨的问题 | `modelscope-compute` 怎么解决 | 用了之后带来的实际好处 |
-| :--- | :--- | :--- |
-| **1. 每次实验都要手动点魔搭网页开/关空间** | `studio.py` + `runner.py` 走官方接口全自动建私有空间、部署、拉结果并停机 | **零浏览器交互**：一句话把远程实验变成标准 CLI 闭环 |
-| **2. Python 依赖地狱，装个调度器还得配虚拟环境** | 全部调度逻辑严格仅用 Python 3.10+ 标准库，**零 `pip install`** | **克隆即跑、跨平台零摩擦**：Windows / macOS / Linux 行为一致 |
-| **3. 不确定账号有没有受权 GPU 额度** | 内置 `gpu_probe.py` 与离线 `test.py` 自检，先只读探测再决定是否启动 | **先测后用、零误消费**：离线自检不触碰任何云端配额 |
-| **4. 跑完忘记停空间占满并发额度** | 产物回收后自动调用停机并校验终态为 `Stopped` | **干净释资源**：与 `inkstone-compute`、`moark-compute` 同源串联三云实训 |
+- **1. 每次实验都要手动点魔搭网页开/关空间 → 零浏览器交互**
+  `studio.py` + `runner.py` 走官方接口全自动建私有空间、部署、拉结果并停机，一句话把远程实验变成标准 CLI 闭环。
+- **2. Python 依赖地狱，装个调度器还得配虚拟环境 → 克隆即跑、跨平台零摩擦**
+  全部调度逻辑严格仅用 Python 3.10+ 标准库、零 `pip install`，Windows / macOS / Linux 行为一致。
+- **3. 不确定账号有没有受权 GPU 额度 → 先测后用、零误消费**
+  内置 `gpu_probe.py` 与离线 `test.py` 自检，先只读探测再决定是否启动，离线自检不触碰任何云端配额。
+- **4. 跑完忘记停空间占满并发额度 → 干净释资源**
+  产物回收后自动调用停机并校验终态为 `Stopped`，与 `inkstone-compute`、`moark-compute` 同源串联三云实训。
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
 
@@ -74,13 +76,11 @@ python test.py
 
 ## 文档导航与生态联动
 
-| 路径 / 仓库 | 说明 |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) · [docs/index.md](docs/index.md) | 技能触发规范、鉴权、CPU/GPU 档位、上传与回收手册 |
-| [studio.py](studio.py) · [runner.py](runner.py) · [server.py](server.py) | 零依赖私有创空间核心调度脚本 |
-| [gpu_probe.py](gpu_probe.py) · [sample.py](sample.py) · [test.py](test.py) | 硬件探测、最小样例与离线自检 |
-| **同系列三云算力仓库** | [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute) |
-| **ASC 2.0 技能细胞生态** | [生生 · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi)（支持封装为独立隔离细胞与同源编排） |
+- **[SKILL.md](SKILL.md)** · **[docs/index.md](docs/index.md)** — 技能触发规范、鉴权、CPU/GPU 档位、上传与回收手册
+- **[studio.py](studio.py)** · **[runner.py](runner.py)** · **[server.py](server.py)** — 零依赖私有创空间核心调度脚本
+- **[gpu_probe.py](gpu_probe.py)** · **[sample.py](sample.py)** · **[test.py](test.py)** — 硬件探测、最小样例与离线自检
+- **同系列三云算力仓库** — [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [inkstone-compute](https://github.com/yuxuan6426/inkstone-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute)
+- **ASC 2.0 技能细胞生态** — [生生 · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi)（支持封装为独立隔离细胞与同源编排）
 
 ## 开源协议
 
