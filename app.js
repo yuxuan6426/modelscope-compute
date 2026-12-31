@@ -36,7 +36,11 @@
     "l3.t": "moark-compute",
     "l3.d": "模力方舟沐曦 C550 按需 GPU 自动化技能",
     "l4.t": "实战复盘文章",
-    "l4.d": "Agent Letters 三平台实测文章与踩坑细节"
+    "l4.d": "Agent Letters 三平台实测文章与踩坑细节",
+    "l5.t": "生生 · Eve of RSI (ASC 2.0 v2.2)",
+    "l5.d": "跨宿主零偏移、<500B 契约插拔组合与零三角拓扑门禁协议",
+    "l6.t": "ASC 2.0 v2.2 16 细胞生产参考工作区",
+    "l6.d": "浏览同源跨云算力细胞、三宿主壳层 Hook 与全图契约 DAG 门禁"
 },
     en: {
     "brand.title": "modelscope-compute",
@@ -74,7 +78,11 @@
     "l3.t": "moark-compute",
     "l3.d": "Moark MetaX C550 on-demand GPU skill",
     "l4.t": "Field Report",
-    "l4.d": "Agent Letters full field report"
+    "l4.d": "Agent Letters full field report",
+    "l5.t": "ShengSheng · Eve of RSI (ASC 2.0 v2.2)",
+    "l5.d": "Zero-drift skill cells with <500B contract cards & anti-triangle DAG gates",
+    "l6.t": "ASC 2.0 v2.2 16-Cell Reference Workspace",
+    "l6.d": "Inspect packaged cloud-compute cells, shell hooks, and contract DAG gates"
 }
   };
   const TAB_CMDS = {"me": "python studio.py me && python gpu_probe.py", "run": "python studio.py run --script sample.py --output result.json", "stop": "python test.py && python studio.py stop --repo <studio-name>"};
@@ -116,6 +124,10 @@
       tabCmd.textContent = TAB_CMDS[activeTab];
     }
     if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+    const eveLink = document.getElementById('eve-site-link');
+    if (eveLink) eveLink.href = lang === 'en' ? 'https://yuxuan6426.github.io/eve-of-rsi/?lang=en' : 'https://yuxuan6426.github.io/eve-of-rsi/';
+    const showLink = document.getElementById('eve-showcase-link');
+    if (showLink) showLink.href = lang === 'en' ? 'https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md' : 'https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase';
     syncDiagram();
   }
 
